@@ -36,11 +36,11 @@
 # @param entry_type type of configuration
 # @param order Override the ordering of a single entry.
 #
-define oradb::tnsnames(
+define oradb::tnsnames (
   String $oracle_home                          = undef,
   String $user                                 = lookup('oradb::user'),
   String $group                                = lookup('oradb::group'),
-  Hash   $server                               = { myserver => { host => undef, port => '1521', protocol => 'TCP' }},
+  Hash   $server                               = { myserver => { host => undef, port => '1521', protocol => 'TCP' } },
   String $loadbalance                          = 'ON',
   String $failover                             = 'ON',
   Optional[String] $connect_service_name       = undef,
@@ -50,8 +50,7 @@ define oradb::tnsnames(
   Optional[Integer] $retry_count               = undef,
   Enum['tnsnames','listener'] $entry_type      = 'tnsnames',
   Integer $order                     = 99,
-)
-{
+) {
   if ! defined(Concat["${oracle_home}/network/admin/tnsnames.ora"]) {
     concat { "${oracle_home}/network/admin/tnsnames.ora":
       ensure         => present,
@@ -73,14 +72,14 @@ define oradb::tnsnames(
     target  => "${oracle_home}/network/admin/tnsnames.ora",
     order   => $order,
     content => epp($template_path , { 'title'                     => $title,
-                                      'server'                    => $server,
-                                      'loadbalance'               => $loadbalance,
-                                      'failover'                  => $failover,
-                                      'connect_server'            => $connect_server,
-                                      'connect_service_name'      => $connect_service_name,
-                                      'connect_timeout'           => $connect_timeout,
-                                      'transport_connect_timeout' => $transport_connect_timeout,
-                                      'retry_count'               => $retry_count,
-                                      }),
+      'server'                    => $server,
+      'loadbalance'               => $loadbalance,
+      'failover'                  => $failover,
+      'connect_server'            => $connect_server,
+      'connect_service_name'      => $connect_service_name,
+      'connect_timeout'           => $connect_timeout,
+      'transport_connect_timeout' => $transport_connect_timeout,
+      'retry_count'               => $retry_count,
+    }),
   }
 }
