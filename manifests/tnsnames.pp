@@ -35,12 +35,14 @@
 # @param retry_count The number of times an ADDRESS list is traversed before the connection attempt is terminated. The default value is 0.
 # @param entry_type type of configuration
 # @param order Override the ordering of a single entry.
+# @param mode file mode of tnsnames.ora file
 #
-define oradb::tnsnames(
+define oradb::tnsnames (
   String $oracle_home                          = undef,
   String $user                                 = lookup('oradb::user'),
   String $group                                = lookup('oradb::group'),
-  Hash   $server                               = { myserver => { host => undef, port => '1521', protocol => 'TCP' }},
+  Stdlib::Filemode $mode                       = '0774',
+  Hash   $server                               = { myserver => { host => undef, port => '1521', protocol => 'TCP' } },
   String $loadbalance                          = 'ON',
   String $failover                             = 'ON',
   Optional[String] $connect_service_name       = undef,
@@ -50,14 +52,13 @@ define oradb::tnsnames(
   Optional[Integer] $retry_count               = undef,
   Enum['tnsnames','listener'] $entry_type      = 'tnsnames',
   Integer $order                     = 99,
-)
-{
+) {
   if ! defined(Concat["${oracle_home}/network/admin/tnsnames.ora"]) {
     concat { "${oracle_home}/network/admin/tnsnames.ora":
       ensure         => present,
       owner          => $user,
       group          => $group,
-      mode           => '0774',
+      mode           => $mode,
       ensure_newline => true,
       warn           => true,
     }

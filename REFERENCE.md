@@ -12,21 +12,20 @@
 ### Defined types
 
 * [`oradb::autostartdatabase`](#oradb--autostartdatabase): autostartdatabase  autostart of the nodemanager for linux & Solaris
-* [`oradb::client`](#oradb--client): client  installs oracle client
-* [`oradb::database`](#oradb--database): database  add or destroys a (container) database
-* [`oradb::database_pluggable`](#oradb--database_pluggable): database_pluggable  add or delete a pluggable database to a container database
+* [`oradb::client`](#oradb--client)
+* [`oradb::database`](#oradb--database)
+* [`oradb::database_pluggable`](#oradb--database_pluggable)
 * [`oradb::dbactions`](#oradb--dbactions): dbactions  Oracle database control like stop, start & mount
 * [`oradb::goldengate`](#oradb--goldengate): goldengate  install goldengate version 19.1, 18.1, 12.3.0, 12.2.1, 12.1.2 or 11.2
-* [`oradb::installasm`](#oradb--installasm): installasm  install grid/asm
-* [`oradb::installdb`](#oradb--installdb): installdb  install Oracle Database
-* [`oradb::installem`](#oradb--installem): installem  install enterprise manager
+* [`oradb::installasm`](#oradb--installasm)
+* [`oradb::installdb`](#oradb--installdb)
+* [`oradb::installem`](#oradb--installem)
 * [`oradb::installem_agent`](#oradb--installem_agent): installem_agent  install the enterprise manager agent
 * [`oradb::listener`](#oradb--listener): listener  Oracle listener control
 * [`oradb::net`](#oradb--net): net  Configure Oracle Net
-* [`oradb::opatch`](#oradb--opatch): opatch  installs oracle patches for Oracle products
-* [`oradb::opatchupgrade`](#oradb--opatchupgrade): opatchupgrade  upgrades oracle opatch of an Oracle Home
+* [`oradb::opatch`](#oradb--opatch)
+* [`oradb::opatchupgrade`](#oradb--opatchupgrade)
 * [`oradb::rcu`](#oradb--rcu): rcu  11g repository creation utility for soa suite, webcenter
-* [`oradb::tnsnames`](#oradb--tnsnames): tnsnames  Configure tnsnames entries
 * [`oradb::utils::dborainst`](#oradb--utils--dborainst): utils::dborainst  creates oraInst.loc for oracle products
 
 ### Resource types
@@ -167,45 +166,7 @@ Default value: `lookup('oradb::host::service_name')`
 
 ### <a name="oradb--client"></a>`oradb::client`
 
-client
-
-installs oracle client
-
-#### Examples
-
-##### example installation of oracle client
-
-```puppet
-oradb::client{ '12.1.0.1_Linux-x86-64':
-  version                   => '12.1.0.1',
-  file                      => 'linuxamd64_12c_client.zip',
-  oracle_base               => '/oracle',
-  oracle_home               => '/oracle/product/12.1/client',
-  user                      => 'oracle',
-  group                     => 'dba',
-  group_install             => 'oinstall',
-  download_dir              => '/install',
-  bash_profile              => true,
-  remote_file               => true,
-  puppet_download_mnt_point => "puppet:///modules/oradb/",
-  log_output                => true,
-}
-
-oradb::client{ '11.2.0.1_Linux-x86-64':
-  version                   => '11.2.0.1',
-  file                      => 'linux.x64_11gR2_client.zip',
-  oracle_base               => '/oracle',
-  oracle_home               => '/oracle/product/11.2/client',
-  user                      => 'oracle',
-  group                     => 'dba',
-  group_install             => 'oinstall',
-  download_dir              => '/install',
-  bash_profile              => true,
-  remote_file               => false,
-  puppet_download_mnt_point => "/software",
-  log_output                => true,
-}
-```
+The oradb::client class.
 
 #### Parameters
 
@@ -227,14 +188,14 @@ The following parameters are available in the `oradb::client` defined type:
 * [`remote_file`](#-oradb--client--remote_file)
 * [`log_output`](#-oradb--client--log_output)
 * [`temp_dir`](#-oradb--client--temp_dir)
-* [`image_install`](#-oradb--client--image_install)
 * [`install_type`](#-oradb--client--install_type)
+* [`image_install`](#-oradb--client--image_install)
 
 ##### <a name="-oradb--client--version"></a>`version`
 
 Data type: `Enum['11.2.0.1','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1','18.0.0.0','19.0.0.0']`
 
-Oracle installation version
+
 
 Default value: `undef`
 
@@ -242,7 +203,7 @@ Default value: `undef`
 
 Data type: `String`
 
-filename of the installation software
+
 
 Default value: `undef`
 
@@ -250,7 +211,7 @@ Default value: `undef`
 
 Data type: `Stdlib::Absolutepath`
 
-full path to the Oracle Base directory
+
 
 Default value: `undef`
 
@@ -258,7 +219,7 @@ Default value: `undef`
 
 Data type: `Stdlib::Absolutepath`
 
-full path to the Oracle Home directory inside Oracle Base
+
 
 Default value: `undef`
 
@@ -266,7 +227,7 @@ Default value: `undef`
 
 Data type: `Optional[Stdlib::Absolutepath]`
 
-full path to the Oracle Inventory location directory
+
 
 Default value: `undef`
 
@@ -274,7 +235,7 @@ Default value: `undef`
 
 Data type: `Integer`
 
-database listener port number
+
 
 Default value: `lookup('oradb::listener_port')`
 
@@ -282,7 +243,7 @@ Default value: `lookup('oradb::listener_port')`
 
 Data type: `String`
 
-operating system user
+
 
 Default value: `lookup('oradb::user')`
 
@@ -290,7 +251,7 @@ Default value: `lookup('oradb::user')`
 
 Data type: `String`
 
-the location of the base user homes
+
 
 Default value: `lookup('oradb::user_base_dir')`
 
@@ -298,7 +259,7 @@ Default value: `lookup('oradb::user_base_dir')`
 
 Data type: `String`
 
-the operating group name for using the oracle software
+
 
 Default value: `lookup('oradb::group')`
 
@@ -306,7 +267,7 @@ Default value: `lookup('oradb::group')`
 
 Data type: `String`
 
-the operating group name for the installed software
+
 
 Default value: `lookup('oradb::group_install')`
 
@@ -314,7 +275,7 @@ Default value: `lookup('oradb::group_install')`
 
 Data type: `String`
 
-location for installation files used by this module
+
 
 Default value: `lookup('oradb::download_dir')`
 
@@ -322,7 +283,7 @@ Default value: `lookup('oradb::download_dir')`
 
 Data type: `Boolean`
 
-add a bash profile to the operating user
+
 
 Default value: `true`
 
@@ -330,7 +291,7 @@ Default value: `true`
 
 Data type: `String`
 
-the location where the installation software is available
+
 
 Default value: `lookup('oradb::module_mountpoint')`
 
@@ -338,7 +299,7 @@ Default value: `lookup('oradb::module_mountpoint')`
 
 Data type: `Boolean`
 
-the installation is remote accessiable or not
+
 
 Default value: `true`
 
@@ -346,7 +307,7 @@ Default value: `true`
 
 Data type: `Boolean`
 
-log all output
+
 
 Default value: `true`
 
@@ -354,17 +315,9 @@ Default value: `true`
 
 Data type: `String`
 
-location for temporaray file used by the installer
+
 
 Default value: `lookup('oradb::tmp_dir')`
-
-##### <a name="-oradb--client--image_install"></a>`image_install`
-
-Data type: `Boolean`
-
-unzip client_home.zip and use runInstaller
-
-Default value: `false`
 
 ##### <a name="-oradb--client--install_type"></a>`install_type`
 
@@ -374,72 +327,17 @@ Data type: `Enum['client','client32']`
 
 Default value: `'client'`
 
+##### <a name="-oradb--client--image_install"></a>`image_install`
+
+Data type: `Boolean`
+
+
+
+Default value: `false`
+
 ### <a name="oradb--database"></a>`oradb::database`
 
-database
-
-add or destroys a (container) database
-
-#### Examples
-
-##### creates a database
-
-```puppet
-
-oradb::database{ 'testDb':
-  oracle_base               => '/oracle',
-  oracle_home               => '/oracle/product/11.2/db',
-  version                   => '11.2',
-  user                      => 'oracle',
-  group                     => 'dba',
-  download_dir              => '/var/tmp/install',
-  action                    => 'create',
-  db_name                   => 'test',
-  db_domain                 => 'oracle.com',
-  db_port                   => '1521',
-  sys_password              => 'Welcome01',
-  system_password           => 'Welcome01',
-  data_file_destination     => "/oracle/oradata",
-  recovery_area_destination => "/oracle/flash_recovery_area",
-  character_set             => "AL32UTF8",
-  nationalcharacter_set     => "UTF8",
-  init_params               => {'open_cursors'        => '1000',
-                                'processes'           => '600',
-                                'job_queue_processes' => '4' },
-  sample_schema             => 'TRUE',
-  memory_percentage         => 40,
-  memory_total              => 800,
-  database_type             => "MULTIPURPOSE",
-  em_configuration          => "NONE",
-}
-
-oradb::database{ 'oraDb':
-  oracle_base               => '/oracle',
-  oracle_home               => '/oracle/product/12.1/db',
-  version                   => '12.1',
-  user                      => 'oracle',
-  group                     => 'dba'
-  download_dir              => '/var/tmp/install',
-  action                    => 'create',
-  db_name                   => 'orcl',
-  db_domain                 => 'example.com',
-  sys_password              => 'Welcome01',
-  system_password           => 'Welcome01',
-  character_set             => 'AL32UTF8',
-  nationalcharacter_set     => 'UTF8',
-  sample_schema             => 'FALSE',
-  memory_percentage         => 40,
-  memory_total              => 800,
-  database_type             => 'MULTIPURPOSE',
-  em_configuration          => 'NONE',
-  data_file_destination     => '/oracle/oradata',
-  recovery_area_destination => '/oracle/flash_recovery_area',
-  init_params               => {'open_cursors'        => '1000',
-                                'processes'           => '600',
-                                'job_queue_processes' => '4' },
-  container_database        => true,
-}
-```
+The oradb::database class.
 
 #### Parameters
 
@@ -447,18 +345,17 @@ The following parameters are available in the `oradb::database` defined type:
 
 * [`oracle_base`](#-oradb--database--oracle_base)
 * [`oracle_home`](#-oradb--database--oracle_home)
-* [`db_port`](#-oradb--database--db_port)
+* [`version`](#-oradb--database--version)
 * [`user`](#-oradb--database--user)
 * [`group`](#-oradb--database--group)
 * [`download_dir`](#-oradb--database--download_dir)
-* [`puppet_download_mnt_point`](#-oradb--database--puppet_download_mnt_point)
-* [`version`](#-oradb--database--version)
 * [`action`](#-oradb--database--action)
 * [`template`](#-oradb--database--template)
 * [`template_seeded`](#-oradb--database--template_seeded)
 * [`template_variables`](#-oradb--database--template_variables)
 * [`db_name`](#-oradb--database--db_name)
 * [`db_domain`](#-oradb--database--db_domain)
+* [`db_port`](#-oradb--database--db_port)
 * [`sys_password`](#-oradb--database--sys_password)
 * [`system_password`](#-oradb--database--system_password)
 * [`data_file_destination`](#-oradb--database--data_file_destination)
@@ -478,6 +375,7 @@ The following parameters are available in the `oradb::database` defined type:
 * [`recovery_diskgroup`](#-oradb--database--recovery_diskgroup)
 * [`cluster_nodes`](#-oradb--database--cluster_nodes)
 * [`container_database`](#-oradb--database--container_database)
+* [`puppet_download_mnt_point`](#-oradb--database--puppet_download_mnt_point)
 * [`automatic_memory_management`](#-oradb--database--automatic_memory_management)
 * [`timeout`](#-oradb--database--timeout)
 
@@ -485,7 +383,7 @@ The following parameters are available in the `oradb::database` defined type:
 
 Data type: `String`
 
-full path to the Oracle Base directory
+
 
 Default value: `undef`
 
@@ -493,23 +391,23 @@ Default value: `undef`
 
 Data type: `String`
 
-full path to the Oracle Home directory inside Oracle Base
+
 
 Default value: `undef`
 
-##### <a name="-oradb--database--db_port"></a>`db_port`
+##### <a name="-oradb--database--version"></a>`version`
 
-Data type: `Integer`
+Data type: `Enum['11.2', '12.1', '12.2', '18.3', '19.3']`
 
-database listener port number
 
-Default value: `lookup('oradb::listener_port')`
+
+Default value: `lookup('oradb::version')`
 
 ##### <a name="-oradb--database--user"></a>`user`
 
 Data type: `String`
 
-operating system user
+
 
 Default value: `lookup('oradb::user')`
 
@@ -517,7 +415,7 @@ Default value: `lookup('oradb::user')`
 
 Data type: `String`
 
-the operating group name for using the oracle software
+
 
 Default value: `lookup('oradb::group')`
 
@@ -525,31 +423,15 @@ Default value: `lookup('oradb::group')`
 
 Data type: `String`
 
-location for installation files used by this module
+
 
 Default value: `lookup('oradb::download_dir')`
-
-##### <a name="-oradb--database--puppet_download_mnt_point"></a>`puppet_download_mnt_point`
-
-Data type: `String`
-
-the location where the installation software is available
-
-Default value: `lookup('oradb::module_mountpoint')`
-
-##### <a name="-oradb--database--version"></a>`version`
-
-Data type: `Enum['11.2', '12.1', '12.2', '18.3', '19.3']`
-
-Oracle installation version
-
-Default value: `lookup('oradb::version')`
 
 ##### <a name="-oradb--database--action"></a>`action`
 
 Data type: `Enum['create','delete']`
 
-create or delete the database
+
 
 Default value: `lookup('oradb::database::action')`
 
@@ -557,7 +439,7 @@ Default value: `lookup('oradb::database::action')`
 
 Data type: `Optional[String]`
 
-dbt template for your own full database configution
+
 
 Default value: `undef`
 
@@ -565,7 +447,7 @@ Default value: `undef`
 
 Data type: `Optional[String]`
 
-seeded template name
+
 
 Default value: `undef`
 
@@ -573,7 +455,7 @@ Default value: `undef`
 
 Data type: `Optional[Hash]`
 
-variables which you can use in your dbt template
+
 
 Default value: `undef`
 
@@ -581,7 +463,7 @@ Default value: `undef`
 
 Data type: `String`
 
-database name
+
 
 Default value: `lookup('oradb::database_name')`
 
@@ -589,15 +471,23 @@ Default value: `lookup('oradb::database_name')`
 
 Data type: `Optional[String]`
 
-database domain name
+
 
 Default value: `undef`
+
+##### <a name="-oradb--database--db_port"></a>`db_port`
+
+Data type: `Integer`
+
+
+
+Default value: `lookup('oradb::listener_port')`
 
 ##### <a name="-oradb--database--sys_password"></a>`sys_password`
 
 Data type: `String`
 
-sys username password
+
 
 Default value: `lookup('oradb::default::password')`
 
@@ -605,7 +495,7 @@ Default value: `lookup('oradb::default::password')`
 
 Data type: `String`
 
-system username password
+
 
 Default value: `lookup('oradb::default::password')`
 
@@ -613,7 +503,7 @@ Default value: `lookup('oradb::default::password')`
 
 Data type: `Optional[String]`
 
-full path to for the Datafiles location
+
 
 Default value: `undef`
 
@@ -621,7 +511,7 @@ Default value: `undef`
 
 Data type: `Optional[String]`
 
-full path to for the recovery area destination location
+
 
 Default value: `undef`
 
@@ -645,7 +535,7 @@ Default value: `lookup('oradb::database::nationalcharacter_set')`
 
 Data type: `Optional[Hash]`
 
-database parameters
+
 
 Default value: `undef`
 
@@ -653,7 +543,7 @@ Default value: `undef`
 
 Data type: `String`
 
-add sample schemas
+
 
 Default value: `lookup('oradb::database::sample_schema')`
 
@@ -741,9 +631,17 @@ Default value: `undef`
 
 Data type: `Boolean`
 
-configure as a 12c container database which allows plugleable databases
+
 
 Default value: `false`
+
+##### <a name="-oradb--database--puppet_download_mnt_point"></a>`puppet_download_mnt_point`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::module_mountpoint')`
 
 ##### <a name="-oradb--database--automatic_memory_management"></a>`automatic_memory_management`
 
@@ -763,145 +661,41 @@ Default value: `0`
 
 ### <a name="oradb--database_pluggable"></a>`oradb::database_pluggable`
 
-database_pluggable
-
-add or delete a pluggable database to a container database
-
-#### Examples
-
-##### pluggable database
-
-```puppet
-
-oradb::database_pluggable{'pdb1':
-  ensure                   => 'present',
-  version                  => '12.1',
-  oracle_home_dir          => '/oracle/product/12.1/db',
-  user                     => 'oracle',
-  group                    => 'dba',
-  source_db                => 'orcl',
-  pdb_name                 => 'pdb1',
-  pdb_admin_username       => 'pdb_adm',
-  pdb_admin_password       => 'Welcome01',
-  pdb_datafile_destination => "/oracle/oradata/orcl/pdb1",
-  create_user_tablespace   => true,
-  log_output               => true,
-}
-```
+The oradb::database_pluggable class.
 
 #### Parameters
 
 The following parameters are available in the `oradb::database_pluggable` defined type:
 
+* [`ensure`](#-oradb--database_pluggable--ensure)
 * [`version`](#-oradb--database_pluggable--version)
+* [`oracle_base`](#-oradb--database_pluggable--oracle_base)
 * [`oracle_home_dir`](#-oradb--database_pluggable--oracle_home_dir)
 * [`user`](#-oradb--database_pluggable--user)
 * [`group`](#-oradb--database_pluggable--group)
-* [`log_output`](#-oradb--database_pluggable--log_output)
-* [`ensure`](#-oradb--database_pluggable--ensure)
 * [`source_db`](#-oradb--database_pluggable--source_db)
 * [`pdb_name`](#-oradb--database_pluggable--pdb_name)
 * [`pdb_datafile_destination`](#-oradb--database_pluggable--pdb_datafile_destination)
 * [`pdb_admin_username`](#-oradb--database_pluggable--pdb_admin_username)
 * [`pdb_admin_password`](#-oradb--database_pluggable--pdb_admin_password)
 * [`create_user_tablespace`](#-oradb--database_pluggable--create_user_tablespace)
-* [`oracle_base`](#-oradb--database_pluggable--oracle_base)
-
-##### <a name="-oradb--database_pluggable--version"></a>`version`
-
-Data type: `Enum['12.1', '12.2', '18.3', '19.3']`
-
-Oracle installation version
-
-Default value: `lookup('oradb::version')`
-
-##### <a name="-oradb--database_pluggable--oracle_home_dir"></a>`oracle_home_dir`
-
-Data type: `String`
-
-full path to the Oracle Home directory inside Oracle Base
-
-Default value: `undef`
-
-##### <a name="-oradb--database_pluggable--user"></a>`user`
-
-Data type: `String`
-
-operating system user
-
-Default value: `lookup('oradb::user')`
-
-##### <a name="-oradb--database_pluggable--group"></a>`group`
-
-Data type: `String`
-
-the operating group name for using the oracle software
-
-Default value: `lookup('oradb::group')`
-
-##### <a name="-oradb--database_pluggable--log_output"></a>`log_output`
-
-Data type: `Boolean`
-
-log all output
-
-Default value: `false`
+* [`log_output`](#-oradb--database_pluggable--log_output)
 
 ##### <a name="-oradb--database_pluggable--ensure"></a>`ensure`
 
 Data type: `Enum['present', 'absent']`
 
-add or delete the pluggable container
+
 
 Default value: `'present'`
 
-##### <a name="-oradb--database_pluggable--source_db"></a>`source_db`
+##### <a name="-oradb--database_pluggable--version"></a>`version`
 
-Data type: `String`
+Data type: `Enum['12.1', '12.2', '18.3', '19.3']`
 
-the source container database
 
-Default value: `undef`
 
-##### <a name="-oradb--database_pluggable--pdb_name"></a>`pdb_name`
-
-Data type: `String`
-
-the pluggable DB name
-
-Default value: `undef`
-
-##### <a name="-oradb--database_pluggable--pdb_datafile_destination"></a>`pdb_datafile_destination`
-
-Data type: `String`
-
-the pluggable DB datafile location
-
-Default value: `undef`
-
-##### <a name="-oradb--database_pluggable--pdb_admin_username"></a>`pdb_admin_username`
-
-Data type: `String`
-
-the pluggable DB admin username
-
-Default value: `'pdb_adm'`
-
-##### <a name="-oradb--database_pluggable--pdb_admin_password"></a>`pdb_admin_password`
-
-Data type: `String`
-
-the pluggable DB admin password
-
-Default value: `undef`
-
-##### <a name="-oradb--database_pluggable--create_user_tablespace"></a>`create_user_tablespace`
-
-Data type: `Boolean`
-
-create user tablespace for the pluggable DB
-
-Default value: `true`
+Default value: `lookup('oradb::version')`
 
 ##### <a name="-oradb--database_pluggable--oracle_base"></a>`oracle_base`
 
@@ -910,6 +704,86 @@ Data type: `String`
 
 
 Default value: `undef`
+
+##### <a name="-oradb--database_pluggable--oracle_home_dir"></a>`oracle_home_dir`
+
+Data type: `String`
+
+
+
+Default value: `undef`
+
+##### <a name="-oradb--database_pluggable--user"></a>`user`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::user')`
+
+##### <a name="-oradb--database_pluggable--group"></a>`group`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::group')`
+
+##### <a name="-oradb--database_pluggable--source_db"></a>`source_db`
+
+Data type: `String`
+
+
+
+Default value: `undef`
+
+##### <a name="-oradb--database_pluggable--pdb_name"></a>`pdb_name`
+
+Data type: `String`
+
+
+
+Default value: `undef`
+
+##### <a name="-oradb--database_pluggable--pdb_datafile_destination"></a>`pdb_datafile_destination`
+
+Data type: `String`
+
+
+
+Default value: `undef`
+
+##### <a name="-oradb--database_pluggable--pdb_admin_username"></a>`pdb_admin_username`
+
+Data type: `String`
+
+
+
+Default value: `'pdb_adm'`
+
+##### <a name="-oradb--database_pluggable--pdb_admin_password"></a>`pdb_admin_password`
+
+Data type: `String`
+
+
+
+Default value: `undef`
+
+##### <a name="-oradb--database_pluggable--create_user_tablespace"></a>`create_user_tablespace`
+
+Data type: `Boolean`
+
+
+
+Default value: `true`
+
+##### <a name="-oradb--database_pluggable--log_output"></a>`log_output`
+
+Data type: `Boolean`
+
+
+
+Default value: `false`
 
 ### <a name="oradb--dbactions"></a>`oradb::dbactions`
 
@@ -1218,32 +1092,7 @@ Default value: `undef`
 
 ### <a name="oradb--installasm"></a>`oradb::installasm`
 
-installasm
-
-install grid/asm
-
-#### Examples
-
-##### install asm
-
-```puppet
-
-oradb::installasm{ 'db_linux-x64':
-    version                => '11.2.0.4',
-    file                   => 'p13390677_112040_Linux-x86-64_3of7.zip',
-    grid_type              => 'HA_CONFIG',
-    grid_base              => '/app/grid',
-    grid_home              => '/app/grid/product/11.2/grid',
-    ora_inventory_dir      => '/app',
-    user                   => 'grid',
-    asm_diskgroup          => 'DATA',
-    disk_discovery_string  => '/nfs_client/asm*',
-    disks                  => '/nfs_client/asm_sda_nfs_b1,/nfs_client/asm_sda_nfs_b2',
-    disk_redundancy        => 'EXTERNAL',
-    remote_file            => false,
-    puppet_download_mnt_point => "/software",
-}
-```
+The oradb::installasm class.
 
 #### Parameters
 
@@ -1251,41 +1100,31 @@ The following parameters are available in the `oradb::installasm` defined type:
 
 * [`version`](#-oradb--installasm--version)
 * [`file`](#-oradb--installasm--file)
+* [`grid_type`](#-oradb--installasm--grid_type)
+* [`stand_alone`](#-oradb--installasm--stand_alone)
+* [`config_asm`](#-oradb--installasm--config_asm)
+* [`install_cvuqdisk`](#-oradb--installasm--install_cvuqdisk)
+* [`cvuqdisk_rpmname`](#-oradb--installasm--cvuqdisk_rpmname)
 * [`grid_base`](#-oradb--installasm--grid_base)
 * [`grid_home`](#-oradb--installasm--grid_home)
 * [`ora_inventory_dir`](#-oradb--installasm--ora_inventory_dir)
 * [`user`](#-oradb--installasm--user)
 * [`user_base_dir`](#-oradb--installasm--user_base_dir)
 * [`group`](#-oradb--installasm--group)
-* [`download_dir`](#-oradb--installasm--download_dir)
-* [`bash_profile`](#-oradb--installasm--bash_profile)
-* [`puppet_download_mnt_point`](#-oradb--installasm--puppet_download_mnt_point)
-* [`remote_file`](#-oradb--installasm--remote_file)
-* [`temp_dir`](#-oradb--installasm--temp_dir)
-* [`grid_type`](#-oradb--installasm--grid_type)
-* [`stand_alone`](#-oradb--installasm--stand_alone)
 * [`group_install`](#-oradb--installasm--group_install)
 * [`group_oper`](#-oradb--installasm--group_oper)
 * [`group_asm`](#-oradb--installasm--group_asm)
+* [`download_dir`](#-oradb--installasm--download_dir)
 * [`zip_extract`](#-oradb--installasm--zip_extract)
+* [`puppet_download_mnt_point`](#-oradb--installasm--puppet_download_mnt_point)
 * [`sys_asm_password`](#-oradb--installasm--sys_asm_password)
 * [`asm_monitor_password`](#-oradb--installasm--asm_monitor_password)
 * [`asm_diskgroup`](#-oradb--installasm--asm_diskgroup)
+* [`gimr_diskgroup`](#-oradb--installasm--gimr_diskgroup)
 * [`disk_discovery_string`](#-oradb--installasm--disk_discovery_string)
 * [`disk_redundancy`](#-oradb--installasm--disk_redundancy)
-* [`disk_au_size`](#-oradb--installasm--disk_au_size)
-* [`disks`](#-oradb--installasm--disks)
-* [`cluster_name`](#-oradb--installasm--cluster_name)
-* [`scan_name`](#-oradb--installasm--scan_name)
-* [`scan_port`](#-oradb--installasm--scan_port)
-* [`cluster_nodes`](#-oradb--installasm--cluster_nodes)
-* [`network_interface_list`](#-oradb--installasm--network_interface_list)
-* [`storage_option`](#-oradb--installasm--storage_option)
-* [`config_asm`](#-oradb--installasm--config_asm)
-* [`install_cvuqdisk`](#-oradb--installasm--install_cvuqdisk)
-* [`cvuqdisk_rpmname`](#-oradb--installasm--cvuqdisk_rpmname)
-* [`gimr_diskgroup`](#-oradb--installasm--gimr_diskgroup)
 * [`gimr_disk_redundancy`](#-oradb--installasm--gimr_disk_redundancy)
+* [`disk_au_size`](#-oradb--installasm--disk_au_size)
 * [`execute_root_script`](#-oradb--installasm--execute_root_script)
 * [`scan_type`](#-oradb--installasm--scan_type)
 * [`configure_gns`](#-oradb--installasm--configure_gns)
@@ -1300,16 +1139,26 @@ The following parameters are available in the `oradb::installasm` defined type:
 * [`root_script_config`](#-oradb--installasm--root_script_config)
 * [`root_script_sudo_path`](#-oradb--installasm--root_script_sudo_path)
 * [`root_script_sudo_user`](#-oradb--installasm--root_script_sudo_user)
+* [`disks`](#-oradb--installasm--disks)
 * [`disks_with_failure_groups`](#-oradb--installasm--disks_with_failure_groups)
 * [`gimr_disks`](#-oradb--installasm--gimr_disks)
 * [`gimr_disks_with_failure_groups`](#-oradb--installasm--gimr_disks_with_failure_groups)
+* [`remote_file`](#-oradb--installasm--remote_file)
+* [`cluster_name`](#-oradb--installasm--cluster_name)
+* [`scan_name`](#-oradb--installasm--scan_name)
+* [`scan_port`](#-oradb--installasm--scan_port)
 * [`oms_port`](#-oradb--installasm--oms_port)
+* [`cluster_nodes`](#-oradb--installasm--cluster_nodes)
+* [`network_interface_list`](#-oradb--installasm--network_interface_list)
+* [`storage_option`](#-oradb--installasm--storage_option)
+* [`temp_dir`](#-oradb--installasm--temp_dir)
+* [`bash_profile`](#-oradb--installasm--bash_profile)
 
 ##### <a name="-oradb--installasm--version"></a>`version`
 
 Data type: `Enum['11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1','18.0.0.0','19.0.0.0']`
 
-Oracle installation version
+
 
 Default value: `undef`
 
@@ -1317,97 +1166,9 @@ Default value: `undef`
 
 Data type: `String`
 
-filename of the installation software
+
 
 Default value: `undef`
-
-##### <a name="-oradb--installasm--grid_base"></a>`grid_base`
-
-Data type: `String`
-
-full path to the Oracle Grid Base directory
-
-Default value: `undef`
-
-##### <a name="-oradb--installasm--grid_home"></a>`grid_home`
-
-Data type: `String`
-
-full path to the Oracle Grid Home directory inside Oracle Grid Base
-
-Default value: `undef`
-
-##### <a name="-oradb--installasm--ora_inventory_dir"></a>`ora_inventory_dir`
-
-Data type: `Optional[Stdlib::Absolutepath]`
-
-full path to the Oracle Inventory location directory
-
-Default value: `undef`
-
-##### <a name="-oradb--installasm--user"></a>`user`
-
-Data type: `String`
-
-operating system user
-
-Default value: `lookup('oradb::grid::user')`
-
-##### <a name="-oradb--installasm--user_base_dir"></a>`user_base_dir`
-
-Data type: `String`
-
-the location of the base user homes
-
-Default value: `lookup('oradb::user_base_dir')`
-
-##### <a name="-oradb--installasm--group"></a>`group`
-
-Data type: `String`
-
-the operating group name for using the oracle software
-
-Default value: `lookup('oradb::grid::group')`
-
-##### <a name="-oradb--installasm--download_dir"></a>`download_dir`
-
-Data type: `String`
-
-location for installation files used by this module
-
-Default value: `lookup('oradb::download_dir')`
-
-##### <a name="-oradb--installasm--bash_profile"></a>`bash_profile`
-
-Data type: `Boolean`
-
-add a bash profile to the operating user
-
-Default value: `true`
-
-##### <a name="-oradb--installasm--puppet_download_mnt_point"></a>`puppet_download_mnt_point`
-
-Data type: `String`
-
-the location where the installation software is available
-
-Default value: `lookup('oradb::module_mountpoint')`
-
-##### <a name="-oradb--installasm--remote_file"></a>`remote_file`
-
-Data type: `Boolean`
-
-the installation is remote accessiable or not
-
-Default value: `true`
-
-##### <a name="-oradb--installasm--temp_dir"></a>`temp_dir`
-
-Data type: `String`
-
-location for temporaray file used by the installer
-
-Default value: `lookup('oradb::tmp_dir')`
 
 ##### <a name="-oradb--installasm--grid_type"></a>`grid_type`
 
@@ -1424,142 +1185,6 @@ Data type: `Boolean`
 
 
 Default value: `true`
-
-##### <a name="-oradb--installasm--group_install"></a>`group_install`
-
-Data type: `String`
-
-
-
-Default value: `lookup('oradb::grid::group_install')`
-
-##### <a name="-oradb--installasm--group_oper"></a>`group_oper`
-
-Data type: `String`
-
-
-
-Default value: `lookup('oradb::grid::group_oper')`
-
-##### <a name="-oradb--installasm--group_asm"></a>`group_asm`
-
-Data type: `String`
-
-
-
-Default value: `lookup('oradb::grid::group_asm')`
-
-##### <a name="-oradb--installasm--zip_extract"></a>`zip_extract`
-
-Data type: `Boolean`
-
-
-
-Default value: `true`
-
-##### <a name="-oradb--installasm--sys_asm_password"></a>`sys_asm_password`
-
-Data type: `String`
-
-
-
-Default value: `lookup('oradb::grid::default::password')`
-
-##### <a name="-oradb--installasm--asm_monitor_password"></a>`asm_monitor_password`
-
-Data type: `String`
-
-
-
-Default value: `lookup('oradb::grid::default::password')`
-
-##### <a name="-oradb--installasm--asm_diskgroup"></a>`asm_diskgroup`
-
-Data type: `String`
-
-
-
-Default value: `'DATA'`
-
-##### <a name="-oradb--installasm--disk_discovery_string"></a>`disk_discovery_string`
-
-Data type: `Optional[String]`
-
-
-
-Default value: `undef`
-
-##### <a name="-oradb--installasm--disk_redundancy"></a>`disk_redundancy`
-
-Data type: `String`
-
-
-
-Default value: `'NORMAL'`
-
-##### <a name="-oradb--installasm--disk_au_size"></a>`disk_au_size`
-
-Data type: `Integer`
-
-
-
-Default value: `1`
-
-##### <a name="-oradb--installasm--disks"></a>`disks`
-
-Data type: `Optional[String]`
-
-
-
-Default value: `undef`
-
-##### <a name="-oradb--installasm--cluster_name"></a>`cluster_name`
-
-Data type: `Optional[String]`
-
-
-
-Default value: `undef`
-
-##### <a name="-oradb--installasm--scan_name"></a>`scan_name`
-
-Data type: `Optional[String]`
-
-
-
-Default value: `undef`
-
-##### <a name="-oradb--installasm--scan_port"></a>`scan_port`
-
-Data type: `Optional[Integer]`
-
-
-
-Default value: `undef`
-
-##### <a name="-oradb--installasm--cluster_nodes"></a>`cluster_nodes`
-
-Data type: `Optional[String]`
-
-
-
-Default value: `undef`
-
-##### <a name="-oradb--installasm--network_interface_list"></a>`network_interface_list`
-
-Data type: `Optional[String]`
-
-
-
-Default value: `undef`
-
-##### <a name="-oradb--installasm--storage_option"></a>`storage_option`
-
-Data type: `Optional[String]`
-
-
-
-Default value: `undef`
 
 ##### <a name="-oradb--installasm--config_asm"></a>`config_asm`
 
@@ -1585,6 +1210,126 @@ Data type: `String`
 
 Default value: `'cvuqdisk-1.0.10-1.rpm'`
 
+##### <a name="-oradb--installasm--grid_base"></a>`grid_base`
+
+Data type: `String`
+
+
+
+Default value: `undef`
+
+##### <a name="-oradb--installasm--grid_home"></a>`grid_home`
+
+Data type: `String`
+
+
+
+Default value: `undef`
+
+##### <a name="-oradb--installasm--ora_inventory_dir"></a>`ora_inventory_dir`
+
+Data type: `Optional[Stdlib::Absolutepath]`
+
+
+
+Default value: `undef`
+
+##### <a name="-oradb--installasm--user"></a>`user`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::grid::user')`
+
+##### <a name="-oradb--installasm--user_base_dir"></a>`user_base_dir`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::user_base_dir')`
+
+##### <a name="-oradb--installasm--group"></a>`group`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::grid::group')`
+
+##### <a name="-oradb--installasm--group_install"></a>`group_install`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::grid::group_install')`
+
+##### <a name="-oradb--installasm--group_oper"></a>`group_oper`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::grid::group_oper')`
+
+##### <a name="-oradb--installasm--group_asm"></a>`group_asm`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::grid::group_asm')`
+
+##### <a name="-oradb--installasm--download_dir"></a>`download_dir`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::download_dir')`
+
+##### <a name="-oradb--installasm--zip_extract"></a>`zip_extract`
+
+Data type: `Boolean`
+
+
+
+Default value: `true`
+
+##### <a name="-oradb--installasm--puppet_download_mnt_point"></a>`puppet_download_mnt_point`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::module_mountpoint')`
+
+##### <a name="-oradb--installasm--sys_asm_password"></a>`sys_asm_password`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::grid::default::password')`
+
+##### <a name="-oradb--installasm--asm_monitor_password"></a>`asm_monitor_password`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::grid::default::password')`
+
+##### <a name="-oradb--installasm--asm_diskgroup"></a>`asm_diskgroup`
+
+Data type: `String`
+
+
+
+Default value: `'DATA'`
+
 ##### <a name="-oradb--installasm--gimr_diskgroup"></a>`gimr_diskgroup`
 
 Data type: `Optional[String]`
@@ -1593,6 +1338,22 @@ Data type: `Optional[String]`
 
 Default value: `undef`
 
+##### <a name="-oradb--installasm--disk_discovery_string"></a>`disk_discovery_string`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-oradb--installasm--disk_redundancy"></a>`disk_redundancy`
+
+Data type: `String`
+
+
+
+Default value: `'NORMAL'`
+
 ##### <a name="-oradb--installasm--gimr_disk_redundancy"></a>`gimr_disk_redundancy`
 
 Data type: `Optional[String]`
@@ -1600,6 +1361,14 @@ Data type: `Optional[String]`
 
 
 Default value: `undef`
+
+##### <a name="-oradb--installasm--disk_au_size"></a>`disk_au_size`
+
+Data type: `Integer`
+
+
+
+Default value: `1`
 
 ##### <a name="-oradb--installasm--execute_root_script"></a>`execute_root_script`
 
@@ -1713,6 +1482,14 @@ Data type: `Optional[String]`
 
 Default value: `undef`
 
+##### <a name="-oradb--installasm--disks"></a>`disks`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
 ##### <a name="-oradb--installasm--disks_with_failure_groups"></a>`disks_with_failure_groups`
 
 Data type: `Optional[String]`
@@ -1737,6 +1514,38 @@ Data type: `Optional[String]`
 
 Default value: `undef`
 
+##### <a name="-oradb--installasm--remote_file"></a>`remote_file`
+
+Data type: `Boolean`
+
+
+
+Default value: `true`
+
+##### <a name="-oradb--installasm--cluster_name"></a>`cluster_name`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-oradb--installasm--scan_name"></a>`scan_name`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-oradb--installasm--scan_port"></a>`scan_port`
+
+Data type: `Optional[Integer]`
+
+
+
+Default value: `undef`
+
 ##### <a name="-oradb--installasm--oms_port"></a>`oms_port`
 
 Data type: `Optional[Integer]`
@@ -1745,35 +1554,49 @@ Data type: `Optional[Integer]`
 
 Default value: `undef`
 
+##### <a name="-oradb--installasm--cluster_nodes"></a>`cluster_nodes`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-oradb--installasm--network_interface_list"></a>`network_interface_list`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-oradb--installasm--storage_option"></a>`storage_option`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-oradb--installasm--temp_dir"></a>`temp_dir`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::tmp_dir')`
+
+##### <a name="-oradb--installasm--bash_profile"></a>`bash_profile`
+
+Data type: `Boolean`
+
+
+
+Default value: `true`
+
 ### <a name="oradb--installdb"></a>`oradb::installdb`
 
-installdb
-
-install Oracle Database
-
-#### Examples
-
-##### install Oracle database
-
-```puppet
-
-oradb::installdb{ 'db_linux-x64':
-    version                => '11.2.0.4',
-    file                   => 'p13390677_112040_Linux-x86-64',
-    database_type          => 'EE',
-    ora_inventory_dir      => '/app',
-    oracle_base            => '/app/oracle',
-    oracle_home            => '/app/oracle/product/11.2/db',
-    user_base_dir          => '/home',
-    user                   => 'oracle',
-    group                  => 'dba',
-    group_install          => 'oinstall',
-    group_oper             => 'oper',
-    download_dir           => '/var/tmp/install',
-    remote_file            => false,
-    puppet_download_mnt_point => '/software',
-}
-```
+The oradb::installdb class.
 
 #### Parameters
 
@@ -1781,37 +1604,37 @@ The following parameters are available in the `oradb::installdb` defined type:
 
 * [`version`](#-oradb--installdb--version)
 * [`file`](#-oradb--installdb--file)
+* [`database_type`](#-oradb--installdb--database_type)
+* [`ora_inventory_dir`](#-oradb--installdb--ora_inventory_dir)
 * [`oracle_base`](#-oradb--installdb--oracle_base)
 * [`oracle_home`](#-oradb--installdb--oracle_home)
-* [`ora_inventory_dir`](#-oradb--installdb--ora_inventory_dir)
+* [`ee_options_selection`](#-oradb--installdb--ee_options_selection)
+* [`ee_optional_components`](#-oradb--installdb--ee_optional_components)
+* [`bash_profile`](#-oradb--installdb--bash_profile)
 * [`user`](#-oradb--installdb--user)
 * [`user_base_dir`](#-oradb--installdb--user_base_dir)
 * [`group`](#-oradb--installdb--group)
 * [`group_install`](#-oradb--installdb--group_install)
-* [`download_dir`](#-oradb--installdb--download_dir)
-* [`bash_profile`](#-oradb--installdb--bash_profile)
-* [`puppet_download_mnt_point`](#-oradb--installdb--puppet_download_mnt_point)
-* [`remote_file`](#-oradb--installdb--remote_file)
-* [`temp_dir`](#-oradb--installdb--temp_dir)
-* [`database_type`](#-oradb--installdb--database_type)
-* [`ee_options_selection`](#-oradb--installdb--ee_options_selection)
-* [`ee_optional_components`](#-oradb--installdb--ee_optional_components)
 * [`group_oper`](#-oradb--installdb--group_oper)
-* [`zip_extract`](#-oradb--installdb--zip_extract)
-* [`cluster_nodes`](#-oradb--installdb--cluster_nodes)
-* [`cleanup_install_files`](#-oradb--installdb--cleanup_install_files)
-* [`is_rack_one_install`](#-oradb--installdb--is_rack_one_install)
-* [`remote_node`](#-oradb--installdb--remote_node)
 * [`group_backup`](#-oradb--installdb--group_backup)
 * [`group_dg`](#-oradb--installdb--group_dg)
 * [`group_km`](#-oradb--installdb--group_km)
 * [`group_rac`](#-oradb--installdb--group_rac)
+* [`download_dir`](#-oradb--installdb--download_dir)
+* [`zip_extract`](#-oradb--installdb--zip_extract)
+* [`puppet_download_mnt_point`](#-oradb--installdb--puppet_download_mnt_point)
+* [`remote_file`](#-oradb--installdb--remote_file)
+* [`cluster_nodes`](#-oradb--installdb--cluster_nodes)
+* [`cleanup_install_files`](#-oradb--installdb--cleanup_install_files)
+* [`is_rack_one_install`](#-oradb--installdb--is_rack_one_install)
+* [`temp_dir`](#-oradb--installdb--temp_dir)
+* [`remote_node`](#-oradb--installdb--remote_node)
 
 ##### <a name="-oradb--installdb--version"></a>`version`
 
 Data type: `Enum['11.2.0.1','11.2.0.3','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1', '18.0.0.0', '19.0.0.0']`
 
-Oracle installation version
+
 
 Default value: `undef`
 
@@ -1819,105 +1642,9 @@ Default value: `undef`
 
 Data type: `String`
 
-filename of the installation software
+
 
 Default value: `undef`
-
-##### <a name="-oradb--installdb--oracle_base"></a>`oracle_base`
-
-Data type: `String`
-
-full path to the Oracle Base directory
-
-Default value: `undef`
-
-##### <a name="-oradb--installdb--oracle_home"></a>`oracle_home`
-
-Data type: `String`
-
-full path to the Oracle Home directory inside Oracle Base
-
-Default value: `undef`
-
-##### <a name="-oradb--installdb--ora_inventory_dir"></a>`ora_inventory_dir`
-
-Data type: `Optional[Stdlib::Absolutepath]`
-
-full path to the Oracle Inventory location directory
-
-Default value: `undef`
-
-##### <a name="-oradb--installdb--user"></a>`user`
-
-Data type: `String`
-
-operating system user
-
-Default value: `lookup('oradb::user')`
-
-##### <a name="-oradb--installdb--user_base_dir"></a>`user_base_dir`
-
-Data type: `String`
-
-the location of the base user homes
-
-Default value: `lookup('oradb::user_base_dir')`
-
-##### <a name="-oradb--installdb--group"></a>`group`
-
-Data type: `String`
-
-the operating group name for using the oracle software
-
-Default value: `lookup('oradb::group')`
-
-##### <a name="-oradb--installdb--group_install"></a>`group_install`
-
-Data type: `String`
-
-the operating group name for the installed software
-
-Default value: `lookup('oradb::group_install')`
-
-##### <a name="-oradb--installdb--download_dir"></a>`download_dir`
-
-Data type: `String`
-
-location for installation files used by this module
-
-Default value: `lookup('oradb::download_dir')`
-
-##### <a name="-oradb--installdb--bash_profile"></a>`bash_profile`
-
-Data type: `Boolean`
-
-add a bash profile to the operating user
-
-Default value: `true`
-
-##### <a name="-oradb--installdb--puppet_download_mnt_point"></a>`puppet_download_mnt_point`
-
-Data type: `String`
-
-the location where the installation software is available
-
-Default value: `lookup('oradb::module_mountpoint')`
-
-##### <a name="-oradb--installdb--remote_file"></a>`remote_file`
-
-Data type: `Boolean`
-
-the installation is remote accessiable or not
-
-Default value: `true`
-
-##### <a name="-oradb--installdb--temp_dir"></a>`temp_dir`
-
-Data type: `String`
-
-location for temporaray file used by the installer
-
-Default value: `lookup('oradb::tmp_dir')`
 
 ##### <a name="-oradb--installdb--database_type"></a>`database_type`
 
@@ -1926,6 +1653,30 @@ Data type: `Enum['SE', 'EE', 'SEONE', 'SE2', 'HP', 'XP', 'PE']`
 
 
 Default value: `lookup('oradb:installdb:database_type')`
+
+##### <a name="-oradb--installdb--ora_inventory_dir"></a>`ora_inventory_dir`
+
+Data type: `Optional[Stdlib::Absolutepath]`
+
+
+
+Default value: `undef`
+
+##### <a name="-oradb--installdb--oracle_base"></a>`oracle_base`
+
+Data type: `String`
+
+
+
+Default value: `undef`
+
+##### <a name="-oradb--installdb--oracle_home"></a>`oracle_home`
+
+Data type: `String`
+
+
+
+Default value: `undef`
 
 ##### <a name="-oradb--installdb--ee_options_selection"></a>`ee_options_selection`
 
@@ -1943,6 +1694,46 @@ Data type: `Optional[String]`
 
 Default value: `undef`
 
+##### <a name="-oradb--installdb--bash_profile"></a>`bash_profile`
+
+Data type: `Boolean`
+
+
+
+Default value: `true`
+
+##### <a name="-oradb--installdb--user"></a>`user`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::user')`
+
+##### <a name="-oradb--installdb--user_base_dir"></a>`user_base_dir`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::user_base_dir')`
+
+##### <a name="-oradb--installdb--group"></a>`group`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::group')`
+
+##### <a name="-oradb--installdb--group_install"></a>`group_install`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::group_install')`
+
 ##### <a name="-oradb--installdb--group_oper"></a>`group_oper`
 
 Data type: `String`
@@ -1950,46 +1741,6 @@ Data type: `String`
 
 
 Default value: `lookup('oradb::group_oper')`
-
-##### <a name="-oradb--installdb--zip_extract"></a>`zip_extract`
-
-Data type: `Boolean`
-
-
-
-Default value: `true`
-
-##### <a name="-oradb--installdb--cluster_nodes"></a>`cluster_nodes`
-
-Data type: `Optional[String]`
-
-
-
-Default value: `undef`
-
-##### <a name="-oradb--installdb--cleanup_install_files"></a>`cleanup_install_files`
-
-Data type: `Boolean`
-
-
-
-Default value: `true`
-
-##### <a name="-oradb--installdb--is_rack_one_install"></a>`is_rack_one_install`
-
-Data type: `Boolean`
-
-
-
-Default value: `false`
-
-##### <a name="-oradb--installdb--remote_node"></a>`remote_node`
-
-Data type: `Optional[String]`
-
-
-
-Default value: `undef`
 
 ##### <a name="-oradb--installdb--group_backup"></a>`group_backup`
 
@@ -2023,43 +1774,81 @@ Data type: `String`
 
 Default value: `lookup('oradb::group')`
 
+##### <a name="-oradb--installdb--download_dir"></a>`download_dir`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::download_dir')`
+
+##### <a name="-oradb--installdb--zip_extract"></a>`zip_extract`
+
+Data type: `Boolean`
+
+
+
+Default value: `true`
+
+##### <a name="-oradb--installdb--puppet_download_mnt_point"></a>`puppet_download_mnt_point`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::module_mountpoint')`
+
+##### <a name="-oradb--installdb--remote_file"></a>`remote_file`
+
+Data type: `Boolean`
+
+
+
+Default value: `true`
+
+##### <a name="-oradb--installdb--cluster_nodes"></a>`cluster_nodes`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-oradb--installdb--cleanup_install_files"></a>`cleanup_install_files`
+
+Data type: `Boolean`
+
+
+
+Default value: `true`
+
+##### <a name="-oradb--installdb--is_rack_one_install"></a>`is_rack_one_install`
+
+Data type: `Boolean`
+
+
+
+Default value: `false`
+
+##### <a name="-oradb--installdb--temp_dir"></a>`temp_dir`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::tmp_dir')`
+
+##### <a name="-oradb--installdb--remote_node"></a>`remote_node`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
 ### <a name="oradb--installem"></a>`oradb::installem`
 
-installem
-
-install enterprise manager
-
-#### Examples
-
-##### install EM
-
-```puppet
-
-oradb::installem{ 'em12104':
-    version                     => '12.1.0.4',
-    file                        => 'em12104_linux64',
-    oracle_base_dir             => '/oracle',
-    oracle_home_dir             => '/oracle/product/12.1/em',
-    agent_base_dir              => '/oracle/product/12.1/agent',
-    software_library_dir        => '/oracle/product/12.1/swlib',
-    weblogic_user               => 'weblogic',
-    weblogic_password           => 'Welcome01',
-    database_hostname           => 'emdb.example.com',
-    database_listener_port      => 1521,
-    database_service_sid_name   => 'emrepos.example.com',
-    database_sys_password       => 'Welcome01',
-    sysman_password             => 'Welcome01',
-    agent_registration_password => 'Welcome01',
-    deployment_size             => 'SMALL',
-    user                        => 'oracle',
-    group                       => 'oinstall',
-    download_dir                => '/install',
-    zip_extract                 => true,
-    puppet_download_mnt_point   => '/software',
-    remote_file                 => false,
-    log_output                  => true,
-}
-```
+The oradb::installem class.
 
 #### Parameters
 
@@ -2067,15 +1856,9 @@ The following parameters are available in the `oradb::installem` defined type:
 
 * [`version`](#-oradb--installem--version)
 * [`file`](#-oradb--installem--file)
+* [`ora_inventory_dir`](#-oradb--installem--ora_inventory_dir)
 * [`oracle_base_dir`](#-oradb--installem--oracle_base_dir)
 * [`oracle_home_dir`](#-oradb--installem--oracle_home_dir)
-* [`ora_inventory_dir`](#-oradb--installem--ora_inventory_dir)
-* [`user`](#-oradb--installem--user)
-* [`group`](#-oradb--installem--group)
-* [`download_dir`](#-oradb--installem--download_dir)
-* [`puppet_download_mnt_point`](#-oradb--installem--puppet_download_mnt_point)
-* [`remote_file`](#-oradb--installem--remote_file)
-* [`log_output`](#-oradb--installem--log_output)
 * [`agent_base_dir`](#-oradb--installem--agent_base_dir)
 * [`software_library_dir`](#-oradb--installem--software_library_dir)
 * [`weblogic_user`](#-oradb--installem--weblogic_user)
@@ -2087,7 +1870,13 @@ The following parameters are available in the `oradb::installem` defined type:
 * [`sysman_password`](#-oradb--installem--sysman_password)
 * [`agent_registration_password`](#-oradb--installem--agent_registration_password)
 * [`deployment_size`](#-oradb--installem--deployment_size)
+* [`user`](#-oradb--installem--user)
+* [`group`](#-oradb--installem--group)
+* [`download_dir`](#-oradb--installem--download_dir)
 * [`zip_extract`](#-oradb--installem--zip_extract)
+* [`puppet_download_mnt_point`](#-oradb--installem--puppet_download_mnt_point)
+* [`remote_file`](#-oradb--installem--remote_file)
+* [`log_output`](#-oradb--installem--log_output)
 * [`admin_server_https_port`](#-oradb--installem--admin_server_https_port)
 * [`managed_server_http_port`](#-oradb--installem--managed_server_http_port)
 * [`managed_server_https_port`](#-oradb--installem--managed_server_https_port)
@@ -2105,7 +1894,7 @@ The following parameters are available in the `oradb::installem` defined type:
 
 Data type: `Enum['12.1.0.4', '12.1.0.5', '13.2.0.0']`
 
-Oracle installation version
+
 
 Default value: `'12.1.0.5'`
 
@@ -2113,23 +1902,7 @@ Default value: `'12.1.0.5'`
 
 Data type: `String`
 
-filename of the installation software
 
-Default value: `undef`
-
-##### <a name="-oradb--installem--oracle_base_dir"></a>`oracle_base_dir`
-
-Data type: `String`
-
-full path to the Oracle Base directory
-
-Default value: `undef`
-
-##### <a name="-oradb--installem--oracle_home_dir"></a>`oracle_home_dir`
-
-Data type: `String`
-
-full path to the Oracle Home directory inside Oracle Base
 
 Default value: `undef`
 
@@ -2137,57 +1910,25 @@ Default value: `undef`
 
 Data type: `Optional[Stdlib::Absolutepath]`
 
-full path to the Oracle Inventory location directory
+
 
 Default value: `undef`
 
-##### <a name="-oradb--installem--user"></a>`user`
+##### <a name="-oradb--installem--oracle_base_dir"></a>`oracle_base_dir`
 
 Data type: `String`
 
-operating system user
 
-Default value: `lookup('oradb::user')`
 
-##### <a name="-oradb--installem--group"></a>`group`
+Default value: `undef`
 
-Data type: `String`
-
-the operating group name for using the oracle software
-
-Default value: `lookup('oradb::group_install')`
-
-##### <a name="-oradb--installem--download_dir"></a>`download_dir`
+##### <a name="-oradb--installem--oracle_home_dir"></a>`oracle_home_dir`
 
 Data type: `String`
 
-location for installation files used by this module
 
-Default value: `lookup('oradb::download_dir')`
 
-##### <a name="-oradb--installem--puppet_download_mnt_point"></a>`puppet_download_mnt_point`
-
-Data type: `String`
-
-the location where the installation software is available
-
-Default value: `lookup('oradb::module_mountpoint')`
-
-##### <a name="-oradb--installem--remote_file"></a>`remote_file`
-
-Data type: `Boolean`
-
-the installation is remote accessiable or not
-
-Default value: `true`
-
-##### <a name="-oradb--installem--log_output"></a>`log_output`
-
-Data type: `Boolean`
-
-log all output
-
-Default value: `false`
+Default value: `undef`
 
 ##### <a name="-oradb--installem--agent_base_dir"></a>`agent_base_dir`
 
@@ -2277,6 +2018,30 @@ Data type: `Enum['SMALL', 'MEDIUM', 'LARGE']`
 
 Default value: `'SMALL'`
 
+##### <a name="-oradb--installem--user"></a>`user`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::user')`
+
+##### <a name="-oradb--installem--group"></a>`group`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::group_install')`
+
+##### <a name="-oradb--installem--download_dir"></a>`download_dir`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::download_dir')`
+
 ##### <a name="-oradb--installem--zip_extract"></a>`zip_extract`
 
 Data type: `Boolean`
@@ -2284,6 +2049,30 @@ Data type: `Boolean`
 
 
 Default value: `true`
+
+##### <a name="-oradb--installem--puppet_download_mnt_point"></a>`puppet_download_mnt_point`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::module_mountpoint')`
+
+##### <a name="-oradb--installem--remote_file"></a>`remote_file`
+
+Data type: `Boolean`
+
+
+
+Default value: `true`
+
+##### <a name="-oradb--installem--log_output"></a>`log_output`
+
+Data type: `Boolean`
+
+
+
+Default value: `false`
 
 ##### <a name="-oradb--installem--admin_server_https_port"></a>`admin_server_https_port`
 
@@ -2627,7 +2416,7 @@ Data type: `String`
 
 the FQDN hostname to install the agent on
 
-Default value: `lookup('oradb::oracle_hostname',{default_value => $facts['networking']['fqdn']})`
+Default value: `lookup('oradb::oracle_hostname', { default_value => $facts['networking']['fqdn'] })`
 
 ##### <a name="-oradb--installem_agent--manage_curl"></a>`manage_curl`
 
@@ -2809,110 +2598,49 @@ Default value: `lookup('oradb::listener_port')`
 
 ### <a name="oradb--opatch"></a>`oradb::opatch`
 
-opatch
-
-installs oracle patches for Oracle products
-
-#### Examples
-
-##### opatch
-
-```puppet
-
-oradb::opatch{'19121551_db_patch':
-  ensure                    => 'present',
-  oracle_product_home       => /app/oracle/product/11.2/db',
-  patch_id                  => '19121551',
-  patch_file                => 'p19121551_112040_Linux-x86-64.zip',
-  user                      => 'oracle',
-  group                     => 'oinstall',
-  download_dir              => '/var/tmp/install',
-  ocmrf                     => true,
-  puppet_download_mnt_point => '/software',
-}
-```
+The oradb::opatch class.
 
 #### Parameters
 
 The following parameters are available in the `oradb::opatch` defined type:
 
-* [`oracle_product_home`](#-oradb--opatch--oracle_product_home)
-* [`user`](#-oradb--opatch--user)
-* [`group`](#-oradb--opatch--group)
-* [`download_dir`](#-oradb--opatch--download_dir)
-* [`puppet_download_mnt_point`](#-oradb--opatch--puppet_download_mnt_point)
-* [`remote_file`](#-oradb--opatch--remote_file)
 * [`ensure`](#-oradb--opatch--ensure)
+* [`oracle_product_home`](#-oradb--opatch--oracle_product_home)
 * [`patch_id`](#-oradb--opatch--patch_id)
 * [`patch_file`](#-oradb--opatch--patch_file)
 * [`clusterware`](#-oradb--opatch--clusterware)
 * [`use_opatchauto_utility`](#-oradb--opatch--use_opatchauto_utility)
 * [`bundle_sub_patch_id`](#-oradb--opatch--bundle_sub_patch_id)
 * [`bundle_sub_folder`](#-oradb--opatch--bundle_sub_folder)
+* [`user`](#-oradb--opatch--user)
+* [`group`](#-oradb--opatch--group)
+* [`download_dir`](#-oradb--opatch--download_dir)
 * [`ocmrf`](#-oradb--opatch--ocmrf)
+* [`puppet_download_mnt_point`](#-oradb--opatch--puppet_download_mnt_point)
+* [`remote_file`](#-oradb--opatch--remote_file)
 * [`ora_inst_path`](#-oradb--opatch--ora_inst_path)
-
-##### <a name="-oradb--opatch--oracle_product_home"></a>`oracle_product_home`
-
-Data type: `String`
-
-full path to the Oracle Home directory
-
-Default value: `undef`
-
-##### <a name="-oradb--opatch--user"></a>`user`
-
-Data type: `String`
-
-operating system user
-
-Default value: `lookup('oradb::user')`
-
-##### <a name="-oradb--opatch--group"></a>`group`
-
-Data type: `String`
-
-the operating group name for using the oracle software
-
-Default value: `lookup('oradb::group')`
-
-##### <a name="-oradb--opatch--download_dir"></a>`download_dir`
-
-Data type: `String`
-
-location for installation files used by this module
-
-Default value: `lookup('oradb::download_dir')`
-
-##### <a name="-oradb--opatch--puppet_download_mnt_point"></a>`puppet_download_mnt_point`
-
-Data type: `String`
-
-the location where the installation software is available
-
-Default value: `lookup('oradb::module_mountpoint')`
-
-##### <a name="-oradb--opatch--remote_file"></a>`remote_file`
-
-Data type: `Boolean`
-
-the installation is remote accessiable or not
-
-Default value: `true`
 
 ##### <a name="-oradb--opatch--ensure"></a>`ensure`
 
 Data type: `Enum['present', 'absent']`
 
-patch should be applied or removed
+
 
 Default value: `'present'`
+
+##### <a name="-oradb--opatch--oracle_product_home"></a>`oracle_product_home`
+
+Data type: `String`
+
+
+
+Default value: `undef`
 
 ##### <a name="-oradb--opatch--patch_id"></a>`patch_id`
 
 Data type: `String`
 
-the opatch id
+
 
 Default value: `undef`
 
@@ -2920,7 +2648,7 @@ Default value: `undef`
 
 Data type: `String`
 
-the opatch patch file
+
 
 Default value: `undef`
 
@@ -2928,7 +2656,7 @@ Default value: `undef`
 
 Data type: `Boolean`
 
-use opatch auto
+
 
 Default value: `false`
 
@@ -2944,7 +2672,7 @@ Default value: `false`
 
 Data type: `Optional[String]`
 
-sub opatch id in case of a bundle patch to check if the bundle patch is already applied
+
 
 Default value: `undef`
 
@@ -2952,9 +2680,33 @@ Default value: `undef`
 
 Data type: `Optional[String]`
 
-just apply a patch from a bundle
+
 
 Default value: `undef`
+
+##### <a name="-oradb--opatch--user"></a>`user`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::user')`
+
+##### <a name="-oradb--opatch--group"></a>`group`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::group')`
+
+##### <a name="-oradb--opatch--download_dir"></a>`download_dir`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::download_dir')`
 
 ##### <a name="-oradb--opatch--ocmrf"></a>`ocmrf`
 
@@ -2963,6 +2715,22 @@ Data type: `Boolean`
 
 
 Default value: `false`
+
+##### <a name="-oradb--opatch--puppet_download_mnt_point"></a>`puppet_download_mnt_point`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::module_mountpoint')`
+
+##### <a name="-oradb--opatch--remote_file"></a>`remote_file`
+
+Data type: `Boolean`
+
+
+
+Default value: `true`
 
 ##### <a name="-oradb--opatch--ora_inst_path"></a>`ora_inst_path`
 
@@ -2974,89 +2742,36 @@ Default value: `lookup('oradb::orainst_dir')`
 
 ### <a name="oradb--opatchupgrade"></a>`oradb::opatchupgrade`
 
-opatchupgrade
-
-upgrades oracle opatch of an Oracle Home
-
-#### Examples
-
-##### opatch upgrade
-
-```puppet
-
-oradb::opatchupgrade{'112000_opatch_upgrade':
-  oracle_home               => '/oracle/product/11.2/db',
-  patch_file                => 'p6880880_112000_Linux-x86-64.zip',
-  csi_number                => undef,
-  support_id                => undef,
-  opversion                 => '11.2.0.3.6',
-  user                      => 'oracle',
-  group                     => 'dba',
-  download_dir              => '/install',
-  puppet_download_mnt_point => $puppet_download_mnt_point,
-}
-```
+The oradb::opatchupgrade class.
 
 #### Parameters
 
 The following parameters are available in the `oradb::opatchupgrade` defined type:
 
 * [`oracle_home`](#-oradb--opatchupgrade--oracle_home)
-* [`user`](#-oradb--opatchupgrade--user)
-* [`group`](#-oradb--opatchupgrade--group)
-* [`download_dir`](#-oradb--opatchupgrade--download_dir)
-* [`puppet_download_mnt_point`](#-oradb--opatchupgrade--puppet_download_mnt_point)
 * [`patch_file`](#-oradb--opatchupgrade--patch_file)
 * [`csi_number`](#-oradb--opatchupgrade--csi_number)
 * [`support_id`](#-oradb--opatchupgrade--support_id)
 * [`opversion`](#-oradb--opatchupgrade--opversion)
+* [`user`](#-oradb--opatchupgrade--user)
+* [`group`](#-oradb--opatchupgrade--group)
+* [`download_dir`](#-oradb--opatchupgrade--download_dir)
+* [`puppet_download_mnt_point`](#-oradb--opatchupgrade--puppet_download_mnt_point)
 * [`remote_file`](#-oradb--opatchupgrade--remote_file)
 
 ##### <a name="-oradb--opatchupgrade--oracle_home"></a>`oracle_home`
 
 Data type: `String`
 
-full path to the Oracle Home directory
+
 
 Default value: `undef`
-
-##### <a name="-oradb--opatchupgrade--user"></a>`user`
-
-Data type: `String`
-
-operating system user
-
-Default value: `lookup('oradb::user')`
-
-##### <a name="-oradb--opatchupgrade--group"></a>`group`
-
-Data type: `String`
-
-the operating group name for using the oracle software
-
-Default value: `lookup('oradb::group')`
-
-##### <a name="-oradb--opatchupgrade--download_dir"></a>`download_dir`
-
-Data type: `String`
-
-location for installation files used by this module
-
-Default value: `lookup('oradb::download_dir')`
-
-##### <a name="-oradb--opatchupgrade--puppet_download_mnt_point"></a>`puppet_download_mnt_point`
-
-Data type: `String`
-
-the location where the installation software is available
-
-Default value: `lookup('oradb::module_mountpoint')`
 
 ##### <a name="-oradb--opatchupgrade--patch_file"></a>`patch_file`
 
 Data type: `String`
 
-the opatch upgrade patch file
+
 
 Default value: `undef`
 
@@ -3064,7 +2779,7 @@ Default value: `undef`
 
 Data type: `Optional[Integer]`
 
-oracle support csi number
+
 
 Default value: `undef`
 
@@ -3072,7 +2787,7 @@ Default value: `undef`
 
 Data type: `Optional[String]`
 
-oracle support id
+
 
 Default value: `undef`
 
@@ -3080,9 +2795,41 @@ Default value: `undef`
 
 Data type: `String`
 
-opatch version of current patch
+
 
 Default value: `undef`
+
+##### <a name="-oradb--opatchupgrade--user"></a>`user`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::user')`
+
+##### <a name="-oradb--opatchupgrade--group"></a>`group`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::group')`
+
+##### <a name="-oradb--opatchupgrade--download_dir"></a>`download_dir`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::download_dir')`
+
+##### <a name="-oradb--opatchupgrade--puppet_download_mnt_point"></a>`puppet_download_mnt_point`
+
+Data type: `String`
+
+
+
+Default value: `lookup('oradb::module_mountpoint')`
 
 ##### <a name="-oradb--opatchupgrade--remote_file"></a>`remote_file`
 
@@ -3287,158 +3034,6 @@ Data type: `Optional[String]`
 shared temp tablespace used by the rcu schemas
 
 Default value: `undef`
-
-### <a name="oradb--tnsnames"></a>`oradb::tnsnames`
-
-tnsnames
-
-Configure tnsnames entries
-
-#### Examples
-
-##### tnsnames
-
-```puppet
-
-oradb::tnsnames{'orcl':
-  oracle_home          => '/oracle/product/11.2/db',
-  user                 => 'oracle',
-  group                => 'dba',
-  server               => { myserver => { host => soadb.example.nl, port => '1521', protocol => 'TCP' }},
-  connect_service_name => 'soarepos.example.nl',
-}
-
-oradb::tnsnames{'test':
-  oracle_home          => '/oracle/product/11.2/db',
-  user                 => 'oracle',
-  group                => 'dba',
-  server               => { myserver => { host => soadb.example.nl, port => '1525', protocol => 'TCP' }, myserver2 => { host => soadb2.example.nl, port => '1526', protocol => 'TCP' }},
-  connect_service_name => 'soarepos.example.nl',
-  connect_server       => 'DEDICATED',
-}
-```
-
-#### Parameters
-
-The following parameters are available in the `oradb::tnsnames` defined type:
-
-* [`oracle_home`](#-oradb--tnsnames--oracle_home)
-* [`user`](#-oradb--tnsnames--user)
-* [`group`](#-oradb--tnsnames--group)
-* [`server`](#-oradb--tnsnames--server)
-* [`loadbalance`](#-oradb--tnsnames--loadbalance)
-* [`failover`](#-oradb--tnsnames--failover)
-* [`connect_service_name`](#-oradb--tnsnames--connect_service_name)
-* [`connect_server`](#-oradb--tnsnames--connect_server)
-* [`connect_timeout`](#-oradb--tnsnames--connect_timeout)
-* [`transport_connect_timeout`](#-oradb--tnsnames--transport_connect_timeout)
-* [`retry_count`](#-oradb--tnsnames--retry_count)
-* [`entry_type`](#-oradb--tnsnames--entry_type)
-* [`order`](#-oradb--tnsnames--order)
-
-##### <a name="-oradb--tnsnames--oracle_home"></a>`oracle_home`
-
-Data type: `String`
-
-full path to the Oracle Home directory
-
-Default value: `undef`
-
-##### <a name="-oradb--tnsnames--user"></a>`user`
-
-Data type: `String`
-
-operating system user
-
-Default value: `lookup('oradb::user')`
-
-##### <a name="-oradb--tnsnames--group"></a>`group`
-
-Data type: `String`
-
-the operating group name for using the oracle software
-
-Default value: `lookup('oradb::group')`
-
-##### <a name="-oradb--tnsnames--server"></a>`server`
-
-Data type: `Hash`
-
-the tnsnames connection details
-
-Default value: `{ myserver => { host => undef, port => '1521', protocol => 'TCP' }}`
-
-##### <a name="-oradb--tnsnames--loadbalance"></a>`loadbalance`
-
-Data type: `String`
-
-configure loadbalance on the tnsnames entries
-
-Default value: `'ON'`
-
-##### <a name="-oradb--tnsnames--failover"></a>`failover`
-
-Data type: `String`
-
-configure failover on the tnsnames entries
-
-Default value: `'ON'`
-
-##### <a name="-oradb--tnsnames--connect_service_name"></a>`connect_service_name`
-
-Data type: `Optional[String]`
-
-the service name of the database
-
-Default value: `undef`
-
-##### <a name="-oradb--tnsnames--connect_server"></a>`connect_server`
-
-Data type: `String`
-
-service connection type
-
-Default value: `'DEDICATED'`
-
-##### <a name="-oradb--tnsnames--connect_timeout"></a>`connect_timeout`
-
-Data type: `Optional[Integer]`
-
-the timeout duration in seconds for a client to establish an Oracle Net connection to an Oracle database
-
-Default value: `undef`
-
-##### <a name="-oradb--tnsnames--transport_connect_timeout"></a>`transport_connect_timeout`
-
-Data type: `Optional[Integer]`
-
-the transportation timeout duration in seconds for a client to establish an Oracle Net connection to an Oracle Database
-
-Default value: `undef`
-
-##### <a name="-oradb--tnsnames--retry_count"></a>`retry_count`
-
-Data type: `Optional[Integer]`
-
-The number of times an ADDRESS list is traversed before the connection attempt is terminated. The default value is 0.
-
-Default value: `undef`
-
-##### <a name="-oradb--tnsnames--entry_type"></a>`entry_type`
-
-Data type: `Enum['tnsnames','listener']`
-
-type of configuration
-
-Default value: `'tnsnames'`
-
-##### <a name="-oradb--tnsnames--order"></a>`order`
-
-Data type: `Integer`
-
-Override the ordering of a single entry.
-
-Default value: `99`
 
 ### <a name="oradb--utils--dborainst"></a>`oradb::utils::dborainst`
 
@@ -3715,7 +3310,6 @@ The following parameters are available in the `db_opatch` type.
 * [`orainst_dir`](#-db_opatch--orainst_dir)
 * [`os_user`](#-db_opatch--os_user)
 * [`patch_id`](#-db_opatch--patch_id)
-* [`provider`](#-db_opatch--provider)
 * [`use_opatchauto_utility`](#-db_opatch--use_opatchauto_utility)
 
 ##### <a name="-db_opatch--bundle_sub_patch_id"></a>`bundle_sub_patch_id`
@@ -3756,11 +3350,6 @@ The weblogic operating system user.
 
 The patchId of the OPatch.
 
-##### <a name="-db_opatch--provider"></a>`provider`
-
-The specific backend to use for this `db_opatch` resource. You will seldom need to specify this --- Puppet will usually
-discover the appropriate provider for your platform.
-
 ##### <a name="-db_opatch--use_opatchauto_utility"></a>`use_opatchauto_utility`
 
 use the opatchauto_utility instead of opatch auto
@@ -3790,7 +3379,6 @@ The following parameters are available in the `db_rcu` type.
 * [`name`](#-db_rcu--name)
 * [`oracle_home`](#-db_rcu--oracle_home)
 * [`os_user`](#-db_rcu--os_user)
-* [`provider`](#-db_rcu--provider)
 * [`statement`](#-db_rcu--statement)
 * [`sys_password`](#-db_rcu--sys_password)
 * [`sys_user`](#-db_rcu--sys_user)
@@ -3816,11 +3404,6 @@ The oracle database home folder.
 ##### <a name="-db_rcu--os_user"></a>`os_user`
 
 The weblogic operating system user.
-
-##### <a name="-db_rcu--provider"></a>`provider`
-
-The specific backend to use for this `db_rcu` resource. You will seldom need to specify this --- Puppet will usually
-discover the appropriate provider for your platform.
 
 ##### <a name="-db_rcu--statement"></a>`statement`
 
@@ -3977,4 +3560,3 @@ oradb::oracle_exists('/opt/oracle/db') => true
 Data type: `String`
 
 the full path to the oracle home directory
-
